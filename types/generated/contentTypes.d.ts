@@ -502,15 +502,11 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
       'api::contact.contact'
     > &
       Schema.Attribute.Private;
-    phone: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'+7 (900) 000-00-00'>;
     publishedAt: Schema.Attribute.DateTime;
     telegram: Schema.Attribute.String & Schema.Attribute.DefaultTo<'@3deshka'>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    whatsapp: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'+79001234567'>;
     workingHours: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'\u041F\u043D-\u0421\u0431: 10:00 - 19:00'>;
   };

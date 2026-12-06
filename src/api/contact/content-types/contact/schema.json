@@ -15,14 +15,6 @@
       "type": "string",
       "default": "@3deshka"
     },
-    "whatsapp": {
-      "type": "string",
-      "default": "+79001234567"
-    },
-    "phone": {
-      "type": "string",
-      "default": "+7 (900) 000-00-00"
-    },
     "email": {
       "type": "email",
       "default": "hello@3deshka.ru"
