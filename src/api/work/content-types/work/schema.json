@@ -42,6 +42,14 @@
         "model",
         "other"
       ]
+    },
+    "subcategory": {
+      "type": "enumeration",
+      "enum": [
+        "toys",
+        "decor",
+        "functional"
+      ]
     }
   }
 }
