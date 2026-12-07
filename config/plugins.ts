@@ -1,29 +1,4 @@
-import type { Core } from '@strapi/strapi';
-
-const allowedMediaTypes = [
-  'image/*',
-  'video/*',
-  'audio/*',
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.*',
-  'text/plain',
-  'text/csv',
-];
-
-const deniedTypes = [
-  'image/svg+xml',
-  'application/vnd.microsoft.portable-executable',
-  'application/x-msdownload',
-  'application/x-msdos-program',
-  'application/x-executable',
-  'application/x-dosexec',
-  'application/x-sh',
-  'text/x-shellscript',
-  'application/x-mach-binary',
-];
-
-const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin => ({
+export default ({ env }: any) => ({
   'users-permissions': {
     config: {
       jwtManagement: 'refresh',
@@ -34,12 +9,23 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
   },
   upload: {
     config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes,
+      provider: 'aws-s3',
+      providerOptions: {
+        baseUrl: env('AWS_BASE_URL'),
+        s3Options: {
+          credentials: {
+            accessKeyId: env('AWS_ACCESS_KEY_ID'),
+            secretAccessKey: env('AWS_ACCESS_SECRET'),
+          },
+          region: env('AWS_REGION', 'eu-west-1'),
+          endpoint: env('AWS_ENDPOINT'),
+          forcePathStyle: true,          // обязательно для Supabase
+          params: {
+            Bucket: env('AWS_BUCKET'),
+            ACL: 'public-read',
+          },
+        },
       },
     },
   },
 });
-
-export default config;
